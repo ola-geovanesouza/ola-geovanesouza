@@ -1,6 +1,6 @@
 # Geovane Souza
 
-> Portfolio of Geovane Souza, Product Manager and Software Engineer focused on applied AI, based in Salvador, Bahia, Brazil.
+> Portfolio of Geovane Vieira de Souza, professionally known as Geovane Souza, Product Manager and Software Engineer focused on applied AI, based in Salvador, Bahia, Brazil.
 
 This Portuguese-language site describes Geovane's work across digital product strategy and delivery, applied AI, UX/design, software engineering, and business operations. It includes selected project work, operating businesses, professional recognition, recommendations, a short biography, and contact options.
 
@@ -9,6 +9,8 @@ This Portuguese-language site describes Geovane's work across digital product st
 - [Home and portfolio](https://geovanesouza.com/): overview, six areas of work, selected digital products, businesses, recognition, biography, and contact.
 - [About Geovane Souza](https://geovanesouza.com/sobre/): professional profile and working approach.
 - [Contact](https://geovanesouza.com/contato/): public email, WhatsApp, LinkedIn, and résumé.
+- [Projects](https://geovanesouza.com/projetos/): selected products, case summaries, roles, and project contexts.
+- [Services](https://geovanesouza.com/servicos/): product management, applied AI, UX/design, software engineering, Product Ops, GTM, and PMM.
 - [Privacy](https://geovanesouza.com/privacidade/): notes on analytics, external links, and data handling.
 - [Markdown homepage](https://geovanesouza.com/index.md): concise text representation of the site.
 
@@ -36,4 +38,5 @@ The site reports five professional performance recognitions, more than ten Linke
 - Email: [ola@geovanesouza.com](mailto:ola@geovanesouza.com)
 - WhatsApp: [wa.me/5571988895138](https://wa.me/5571988895138)
 - [LinkedIn profile](https://www.linkedin.com/in/ola-geovanesouza/)
+- [GitHub profile](https://github.com/ola-geovanesouza)
 - [Résumé PDF](https://geovanesouza.com/cv-geovane-vieira-de-souza-pt-br.pdf)

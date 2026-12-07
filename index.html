@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Geovane Vieira de Souza" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
@@ -18,6 +20,8 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://geovanesouza.com/" />
     <link rel="alternate" type="text/markdown" href="https://geovanesouza.com/index.md" title="Versão Markdown" />
+    <link rel="me" href="https://www.linkedin.com/in/ola-geovanesouza/" />
+    <link rel="me" href="https://github.com/ola-geovanesouza" />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
@@ -59,6 +63,14 @@
             "mainEntity": { "@id": "https://geovanesouza.com/#person" }
           },
           {
+            "@type": "ProfilePage",
+            "@id": "https://geovanesouza.com/#profile",
+            "url": "https://geovanesouza.com/",
+            "name": "Perfil profissional de Geovane Souza",
+            "inLanguage": "pt-BR",
+            "mainEntity": { "@id": "https://geovanesouza.com/#person" }
+          },
+          {
             "@type": "Person",
             "@id": "https://geovanesouza.com/#person",
             "name": "Geovane Vieira de Souza",
@@ -68,6 +80,11 @@
             "email": "mailto:ola@geovanesouza.com",
             "description": "Product Manager e Engenheiro de Software com foco em IA aplicada a produtos digitais, design e operação de negócios.",
             "homeLocation": { "@type": "Place", "name": "Salvador, Bahia, Brasil" },
+            "knowsAbout": ["gestão de produto digital", "inteligência artificial aplicada", "engenharia de software", "UX e design de produto", "Product Ops", "GTM e PMM", "automação e agentes de IA", "operações de negócios"],
+            "hasOccupation": [
+              { "@type": "Occupation", "name": "Product Manager", "occupationLocation": { "@type": "City", "name": "Salvador, Bahia, Brasil" } },
+              { "@type": "Occupation", "name": "Engenheiro de Software", "occupationLocation": { "@type": "City", "name": "Salvador, Bahia, Brasil" } }
+            ],
             "sameAs": [
               "https://www.linkedin.com/in/ola-geovanesouza/",
               "https://github.com/ola-geovanesouza"
@@ -97,6 +114,18 @@
                 { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UX, design e engenharia de software", "serviceType": "Design de produto, experiência e engenharia de software" } }
               ]
             }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://geovanesouza.com/#businesses",
+            "name": "Negócios e iniciativas de Geovane Souza",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "item": { "@type": "Organization", "name": "Young DevOps", "url": "https://youngdevops.com.br" } },
+              { "@type": "ListItem", "position": 2, "item": { "@type": "Organization", "name": "LeadFinder", "url": "https://leadfinderbr.com" } },
+              { "@type": "ListItem", "position": 3, "item": { "@type": "Organization", "name": "GeoServices Tech", "url": "https://geoservices.tech" } },
+              { "@type": "ListItem", "position": 4, "item": { "@type": "Brand", "name": "JovnArt | gs™", "url": "https://www.instagram.com/jovnart/" } },
+              { "@type": "ListItem", "position": 5, "item": { "@type": "Organization", "name": "Portal da Reputação", "url": "https://www.portaldareputacao.com/" } }
+            ]
           },
           {
             "@type": "ItemList",

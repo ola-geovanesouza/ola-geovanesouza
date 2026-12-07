@@ -2,14 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://geovanesouza.com/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://geovanesouza.com/sobre/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://geovanesouza.com/contato/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://geovanesouza.com/projetos/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://geovanesouza.com/servicos/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://geovanesouza.com/privacidade/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

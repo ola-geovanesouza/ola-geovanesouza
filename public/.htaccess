@@ -6,6 +6,7 @@ RewriteRule ^ https://geovanesouza.com%{REQUEST_URI} [R=301,L,NE]
 
 # Offer a concise Markdown version when an agent explicitly requests it.
 AddType text/markdown .md
+AddDefaultCharset UTF-8
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteRule ^$ /index.md [END]
 
@@ -27,4 +28,8 @@ ErrorDocument 404 /404.html
   <FilesMatch "^index-[A-Za-z0-9_-]+\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  <FilesMatch "\.(avif|gif|jpe?g|png|svg|webp|woff2|pdf)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
 </IfModule>

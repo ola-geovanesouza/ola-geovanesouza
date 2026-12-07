@@ -1,12 +1,14 @@
 # Geovane Souza | Produto, IA e Negócios
 
-Geovane Souza atua entre produto digital, inteligência artificial aplicada, engenharia de software e negócios. Conecta estratégia e execução para transformar problemas reais em produtos úteis e operações melhores.
+Geovane Vieira de Souza, conhecido profissionalmente como Geovane Souza, é Product Manager e Engenheiro de Software com foco em inteligência artificial aplicada. Atua entre produto digital, engenharia, UX, design e negócios, conectando estratégia e execução para transformar problemas reais em produtos úteis e operações melhores.
 
 ## Sobre
 
 Geovane participa da estratégia e da execução de produtos e negócios. Seu trabalho começa pela compreensão do problema, organização de prioridades com o time e acompanhamento da experiência e da operação após o lançamento.
 
 [Sobre mim](https://geovanesouza.com/sobre/)
+
+Leia também: [Projetos](https://geovanesouza.com/projetos/) · [Serviços](https://geovanesouza.com/servicos/)
 
 ## Frentes de atuação
 
@@ -45,6 +47,7 @@ O portfólio registra cinco reconhecimentos profissionais, mais de dez recomenda
 - E-mail: [ola@geovanesouza.com](mailto:ola@geovanesouza.com)
 - WhatsApp: [Conversar com Geovane](https://wa.me/5571988895138)
 - [LinkedIn](https://www.linkedin.com/in/ola-geovanesouza/)
+- [GitHub](https://github.com/ola-geovanesouza)
 - [Baixar currículo em PDF](https://geovanesouza.com/cv-geovane-vieira-de-souza-pt-br.pdf)
 
 Páginas: [Sobre mim](https://geovanesouza.com/sobre/) · [Contato](https://geovanesouza.com/contato/) · [Privacidade](https://geovanesouza.com/privacidade/)

@@ -1,5 +1,20 @@
 # Auditoria técnica de SEO, GEO, AEO e desempenho
 
+## Atualização desta rodada — 7 de dezembro de 2026
+
+Esta seção é a referência mais recente; os registros históricos abaixo preservam os baselines anteriores e podem divergir do build atual.
+
+| Área | Observação atual | Ação aplicada / próxima ação |
+|---|---|---|
+| Descoberta e indexação | `robots.txt`, `sitemap.xml`, `llms.txt`, `index.md`, 404 real e `/.well-known/mcp/server-card.json` existem no pacote. O sitemap agora lista seis URLs canônicas. | Publicado no build; enviar/revalidar no Search Console e conferir canonical escolhido pelo Google. |
+| Host e bots | HTTP, `www` e apex redirecionam para `https://geovanesouza.com/` em navegador. Um teste sintético com UA `Googlebot`/`Bingbot` recebeu 403 do CDN Hostinger; isso não prova bloqueio de um crawler legítimo, pois o UA é falsificável. | Validar com URL Inspection e logs/WAF da Hostinger; liberar Googlebot verificado se o 403 também ocorrer para IPs oficiais. |
+| Entidade | Homepage agora declara `WebSite`, `WebPage`, `ProfilePage`, `Person`, `Organization`, `ProfessionalService`, `Service`, `ItemList` e `sameAs` para LinkedIn/GitHub. | Validar no Rich Results Test/Schema Markup Validator após publicação e manter propriedades coerentes com o conteúdo visível. |
+| Conteúdo e AEO/GEO | Foram criadas as páginas `/sobre/`, `/projetos/` e `/servicos/` com respostas diretas, linha do tempo, projetos, serviços e links internos. | Publicado; criar estudos de caso apenas quando houver evidência verificável de contexto, papel e resultado. |
+| Peso e CWV | O HTML pré-renderizado caiu de aproximadamente 75 KB no crawl anterior para aproximadamente 63,5 KB no build atual ao remover a duplicação SSR do carrossel; os assets JS/CSS continuam exigindo medição de laboratório. | Reexecutar Lighthouse/PSI mobile e comparar LCP, INP e CLS com dados de campo. |
+| Controle de terceiros | O código continua carregando dois contêineres GTM solicitados anteriormente. Isso pode aumentar custo de carregamento e deve ser consolidado quando houver confirmação de que os dois não são necessários. | Não removido sem autorização/configuração de tags; medir no GTM e no Lighthouse. |
+
+O código não consegue garantir a posição nº 1 no Google, criar backlinks externos ou controlar a indexação do LinkedIn. Essas frentes dependem de autoridade externa, Search Console, publicação editorial e atualização dos próprios perfis.
+
 **Data da coleta:** 9 de novembro de 2026 (America/Bahia)  
 **Escopo:** `https://geovanesouza.com`, build atual e publicação confirmada em 9 de novembro de 2026. Para desempenho, o único baseline Lighthouse disponível é de uma versão anterior à correção; as métricas pós-publicação não puderam ser obtidas.
 **Método:** crawl HTTP da homepage, sitemap, robots, variantes de host e URL inexistente; inspeção de HTML bruto, metadados, headings, links, âncoras, JSON-LD e assets; comparação de fontes de conteúdo/pré-renderização; Lighthouse de laboratório anterior em mobile e desktop; validação HTTP do deploy. A propriedade pessoal do Search Console não está compartilhada com a conta conectada.
