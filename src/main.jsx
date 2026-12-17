@@ -1,10 +1,10 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import "./styles.css";
+import "./services.css";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const root = document.getElementById("root");
+const page = <StrictMode><App /></StrictMode>;
+if (root.hasChildNodes()) hydrateRoot(root, page);
+else createRoot(root).render(page);

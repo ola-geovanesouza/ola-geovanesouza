@@ -7,31 +7,28 @@ import test from "node:test";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const client = path.join(root, "dist", "client");
 const services = await readFile(path.join(client, "index.html"), "utf8");
-const portfolio = await readFile(path.join(client, "portfolio/index.html"), "utf8");
 
-test("the portfolio contains crawlable content and canonical metadata", async () => {
-  assert.match(portfolio, /<html lang="pt-BR">/);
-  assert.match(portfolio, /<title>Geovane Souza \| Produto, IA e Negócios<\/title>/);
-  assert.match(portfolio, /<link rel="canonical" href="https:\/\/geovanesouza\.com\/portfolio\/"/);
-  assert.match(portfolio, /<meta name="description" content="[^"]+"/);
-  assert.match(portfolio, /<div id="root">[\s\S]*<h1 id="hero-title"/);
-  for (const phrase of ["Geovane Vieira de Souza", "Cuida e Amor", "EduServen", "Dot10", "BR512025000624-1", "ola@geovanesouza.com"]) {
-    assert.ok(portfolio.includes(phrase), `Missing crawlable phrase: ${phrase}`);
-  }
-  assert.doesNotMatch(portfolio, /registro de patente/i);
-  assert.doesNotMatch(portfolio, /\/src\/assets\//);
+test("the single homepage includes metadata for the person and all five project cards", () => {
+  assert.match(services, /<html lang="pt-BR">/);
+  assert.match(services, /<title>Consultoria em tecnologia, produto e IA \| Geovane Souza<\/title>/);
+  assert.match(services, /<meta name="description" content="[^"]+"/);
+  assert.match(services, /Geovane Vieira de Souza/);
+  assert.match(services, /Product Manager e Engenheiro de Software com foco em IA/);
+  const section = services.match(/<section [^>]*id="projetos"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(match => match[1]),
+    ["EduServen", "Cuida e Amor", "LeadFinder", "Atlas AI", "Dot10"]);
+  assert.match(section, /MCPs e APIs do ecossistema EA/);
+  assert.match(section, /Experiência e plataforma digital/);
+  assert.doesNotMatch(section, /href="(?:undefined|#|)"/);
 });
 
-test("structured data describes the visible person and canonical page", () => {
-  const script = portfolio.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
-  assert.ok(script, "Missing JSON-LD");
-  const entities = JSON.parse(script)["@graph"];
-  const person = entities.find((item) => item["@type"] === "Person");
-  const page = entities.find((item) => item["@type"] === "WebPage");
-  assert.equal(person.name, "Geovane Vieira de Souza");
-  assert.equal(person.jobTitle, "Product Manager e Engenheiro de Software com foco em IA");
-  assert.equal(page.url, "https://geovanesouza.com/portfolio/");
-  assert.equal(page.mainEntity["@id"], person["@id"]);
+test("the final contact section links directly to WhatsApp, email and LinkedIn", () => {
+  const contact = services.match(/<section [^>]*id="contato"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const links = [...contact.matchAll(/<a class="button [^"]+" href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(links.length, 3);
+  assert.ok(links[0].startsWith("https://wa.me/5571988895138"));
+  assert.ok(links[1].startsWith("mailto:ola@geovanesouza.com"));
+  assert.equal(links[2], "https://www.linkedin.com/in/ola-geovanesouza/");
 });
 
 test("the homepage presents services, contact options and the offer catalogue", async () => {
@@ -79,36 +76,33 @@ test("the homepage presents services, contact options and the offer catalogue", 
   }
 });
 
-test("the services carousel includes each original recommendation and its complete text", async () => {
-  const originals = [...portfolio.matchAll(/<article class="recommendation-card"[^>]*>(.*?)<\/article>/gs)];
+test("the carousel keeps 13 distinct recommendations and all three long testimonials", () => {
   const slides = [...services.matchAll(/<figure [^>]*class="svc-review"[^>]*>(.*?)<\/figure>/gs)];
-  assert.ok(originals.length >= 13);
-  assert.equal(slides.length, originals.length);
+  assert.equal(slides.length, 13);
   assert.equal(slides.filter(([slide]) => slide.includes('aria-hidden="false"')).length, 1);
-  for (const [i, [, original]] of originals.entries()) {
-    const slide = slides[i][1];
-    for (const [, value] of original.matchAll(/<(?:p|strong|span)>([^<]+)<\//g)) {
-      assert.ok(slide.includes(value), `Missing recommendation content at position ${i + 1}`);
-    }
-    assert.ok(slide.includes(original.match(/<img [^>]*src="([^"]+)"/)[1]));
+  assert.equal(new Set(slides.map(([, slide]) => slide.match(/<strong>(.*?)<\/strong>/)[1])).size, 13);
+  assert.equal(slides.filter(([, slide]) => slide.includes("Ler depoimento completo")).length, 3);
+  for (const [, slide] of slides) {
+    assert.match(slide, /<blockquote>.+<\/blockquote>/);
+    assert.match(slide, /<img [^>]*src="\/assets\/[^"]+"/);
   }
 });
 
-test("the old services route redirects and both new pages link to valid destinations", async () => {
-  const rules = await readFile(path.join(client, ".htaccess"), "utf8");
-  assert.ok(rules.includes(String.raw`RewriteRule ^servicos(?:/index\.html|/)?$ / [R=301,L]`));
-  const fallback = await readFile(path.join(client, "servicos/index.html"), "utf8");
-  assert.ok(fallback.includes('location.replace("/" + location.search + location.hash)'));
-  assert.ok(services.includes('href="/portfolio/"'));
-  assert.ok(portfolio.includes('href="/">Serviços</a>'));
-  for (const match of services.matchAll(/href="\/portfolio\/#([^"]+)"/g)) {
-    assert.ok(portfolio.includes(`id="${match[1]}"`), `Broken portfolio link: ${match[1]}`);
+test("the retired routes have no files or links in shipped content", async () => {
+  for (const route of ["servicos", "portfolio"]) {
+    await assert.rejects(access(path.join(client, route)), { code: "ENOENT" });
   }
-  for (const doc of [portfolio, services]) {
-    assert.doesNotMatch(doc, /href="\/servicos\//);
-    assert.match(doc, /src="\/webmcp.js"/);
-    assert.equal(doc.match(/rel="canonical"/g)?.length, 1);
+  const files = ["index.html", "404.html", "privacidade/index.html", "index.md", "llms.txt",
+    "webmcp.js", "mcp.php", "sitemap.xml", "projetos/index.html", "contato/index.html", "sobre/index.html"];
+  for (const file of files) {
+    const text = await readFile(path.join(client, file), "utf8");
+    assert.doesNotMatch(text, /\/(?:portfolio|servicos)(?=[\/#?"'\s<])/, file);
   }
+  for (const [, href] of services.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+    assert.ok(href.startsWith("#") || href === "/privacidade/" || /^(https:|mailto:)/.test(href), href);
+  }
+  assert.match(services, /src="\/webmcp.js"/);
+  assert.equal(services.match(/rel="canonical"/g)?.length, 1);
 });
 
 test("robots, sitemap, share image and referenced assets ship with the built site", async () => {
@@ -117,18 +111,10 @@ test("robots, sitemap, share image and referenced assets ship with the built sit
   assert.match(robots, /Sitemap: https:\/\/geovanesouza\.com\/sitemap\.xml/);
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), [
     "https://geovanesouza.com/",
-    "https://geovanesouza.com/sobre/",
-    "https://geovanesouza.com/contato/",
-    "https://geovanesouza.com/projetos/",
-    "https://geovanesouza.com/portfolio/",
     "https://geovanesouza.com/privacidade/",
   ]);
   assert.match(robots, /Content-Signal: search=yes, ai-train=no/);
-  assert.match(portfolio, /ProfilePage/);
-  assert.match(portfolio, /https:\/\/github\.com\/ola-geovanesouza/);
-  assert.match(portfolio, /https:\/\/geovanesouza\.com\/og-geovane-souza-2026\.png/);
+  assert.match(services, /https:\/\/github\.com\/ola-geovanesouza/);
+  assert.match(services, /https:\/\/geovanesouza\.com\/og-geovane-souza-2026\.png/);
   await access(path.join(client, "og-geovane-souza-2026.png"));
-  for (const match of portfolio.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)) {
-    await access(path.join(client, match[1]));
-  }
 });

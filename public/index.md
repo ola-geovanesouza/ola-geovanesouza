@@ -12,7 +12,7 @@ Geovane investiga onde os clientes desistem, testa ideias e implementa produtos 
 
 Geovane participa da estratégia e da execução de produtos e negócios. Seu trabalho começa pela compreensão do problema, organização de prioridades com o time e acompanhamento da experiência e da operação após o lançamento.
 
-[Sobre mim](https://geovanesouza.com/sobre/) · [Projetos](https://geovanesouza.com/projetos/) · [Portfólio](https://geovanesouza.com/portfolio/)
+[Sobre mim](https://geovanesouza.com/#sobre) · [Projetos](https://geovanesouza.com/#projetos)
 
 ## Frentes de atuação
 
@@ -26,9 +26,10 @@ Geovane participa da estratégia e da execução de produtos e negócios. Seu tr
 - **Atlas AI** — Ferramenta intranet que integra MCPs e APIs do ecossistema EA para automatizar decisões, alertar lideranças sobre riscos operacionais e agilizar processos com Claude.
 - **Cuida e Amor** — Site integrado a uma plataforma de cursos e treinamento para cuidadores de idosos. [Visitar projeto](https://cuidaeamor.com.br/)
 - **EduServen** — Produto SaaS de gestão educacional para escolas públicas e privadas.
+- **LeadFinder** — Plataforma de prospecção comercial, qualificação de contatos e acompanhamento de negociações.
 - **Dot10** — Projeto de site e plataforma digital para iGaming.
 
-[Ver projetos e atuação](https://geovanesouza.com/portfolio/#projetos)
+[Ver projetos e atuação](https://geovanesouza.com/#projetos)
 
 ## Negócios
 
@@ -38,13 +39,9 @@ Geovane participa da estratégia e da execução de produtos e negócios. Seu tr
 - [JovnArt | gs™](https://www.instagram.com/jovnart/) — Projeto de moda e curadoria.
 - [Portal da Reputação](https://www.portaldareputacao.com/) — Produto digital em desenvolvimento sobre reputação de empresas e serviços.
 
-[Ver negócios](https://geovanesouza.com/portfolio/#negocios)
+## Recomendações
 
-## Reconhecimento
-
-O portfólio registra cinco reconhecimentos profissionais, mais de dez recomendações de colegas no LinkedIn e o registro de programa de computador BR512025000624-1 no INPI, concedido em 18 de fevereiro de 2025.
-
-[Ver reconhecimento](https://geovanesouza.com/portfolio/#reconhecimento) · [Perfil no LinkedIn](https://www.linkedin.com/in/ola-geovanesouza/)
+[Leia 13 recomendações profissionais](https://geovanesouza.com/#sobre) · [Perfil no LinkedIn](https://www.linkedin.com/in/ola-geovanesouza/)
 
 ## Contato
 
@@ -54,4 +51,4 @@ O portfólio registra cinco reconhecimentos profissionais, mais de dez recomenda
 - [GitHub](https://github.com/ola-geovanesouza)
 - [Baixar currículo em PDF](https://geovanesouza.com/cv-geovane-vieira-de-souza-pt-br.pdf)
 
-Páginas: [Sobre mim](https://geovanesouza.com/sobre/) · [Contato](https://geovanesouza.com/contato/) · [Privacidade](https://geovanesouza.com/privacidade/)
+Páginas: [Sobre mim](https://geovanesouza.com/#sobre) · [Contato](https://geovanesouza.com/#contato) · [Privacidade](https://geovanesouza.com/privacidade/)

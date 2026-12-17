@@ -10,16 +10,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist", "client");
 const vite = await createServer({
   root,
-  plugins: [{
-    name: "static-motion-for-prerender",
-    enforce: "pre",
-    resolveId(source) {
-      if (source === "motion/react") return path.join(root, "scripts", "prerender-motion.mjs");
-    },
-  }],
-  // Keep Motion inside Vite's SSR transform pipeline so the prerender-only
-  // shim removes initial hidden styles from the HTML sent to crawlers.
-  ssr: { noExternal: ["motion"] },
   optimizeDeps: { noDiscovery: true, include: [], entries: [] },
   // SSR runs inside the build script, so it does not need a live HMR socket.
   // Disabling it also avoids conflicts with the user's local preview server.
@@ -46,9 +36,7 @@ async function prerender(Component, filename, manifest) {
 try {
   const manifest = JSON.parse(await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"));
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
-  const { ServicesPage } = await vite.ssrLoadModule("/src/servicos/ServicesPage.jsx");
-  await prerender(ServicesPage, "index.html", manifest);
-  await prerender(App, "portfolio/index.html", manifest);
+  await prerender(App, "index.html", manifest);
 } finally {
   await vite.close();
 }

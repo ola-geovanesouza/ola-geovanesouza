@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PiArrowLeft, PiArrowRight, PiPauseFill, PiPlayFill } from "react-icons/pi";
-import { recommendations } from "../recommendations.js";
+import { recommendations } from "./recommendations.js";
 
 const total = recommendations.length;
 const number = (n) => String(n).padStart(2, "0");
@@ -96,21 +96,18 @@ export function Recommendations() {
         </figure>;
       })}
     </div>
-    <div className="svc-review-footer">
-      <a className="svc-link" href="/portfolio/#reconhecimento">Mais recomendações <PiArrowRight aria-hidden="true" /></a>
-      <div className="svc-review-controls">
-        <span aria-hidden="true">{number(index + 1)} / {number(total)}</span>
-        <button type="button" aria-label="Recomendação anterior" onClick={() => move(-1)}>
-          <PiArrowLeft aria-hidden="true" />
-        </button>
-        <button type="button" aria-label={playing ? "Pausar recomendações" : "Reproduzir recomendações"}
-          onClick={() => { setExpanded(false); setPlaying(!playing); }}>
-          {playing ? <PiPauseFill aria-hidden="true" /> : <PiPlayFill aria-hidden="true" />}
-        </button>
-        <button type="button" aria-label="Próxima recomendação" onClick={() => move(1)}>
-          <PiArrowRight aria-hidden="true" />
-        </button>
-      </div>
+    <div className="svc-review-controls">
+      <span aria-hidden="true">{number(index + 1)} / {number(total)}</span>
+      <button type="button" aria-label="Recomendação anterior" onClick={() => move(-1)}>
+        <PiArrowLeft aria-hidden="true" />
+      </button>
+      <button type="button" aria-label={playing ? "Pausar recomendações" : "Reproduzir recomendações"}
+        onClick={() => { setExpanded(false); setPlaying(!playing); }}>
+        {playing ? <PiPauseFill aria-hidden="true" /> : <PiPlayFill aria-hidden="true" />}
+      </button>
+      <button type="button" aria-label="Próxima recomendação" onClick={() => move(1)}>
+        <PiArrowRight aria-hidden="true" />
+      </button>
     </div>
   </div>;
 }

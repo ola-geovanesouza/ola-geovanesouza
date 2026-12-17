@@ -256,11 +256,12 @@ html:has(.services) {
 
 .svc-projects {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
 }
 
 .svc-projects article {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -274,6 +275,19 @@ html:has(.services) {
 .svc-projects article h3 { font-size: clamp(32px, 3.2vw, 56px); margin: 52px 0 20px; }
 .svc-projects article strong { letter-spacing: -.02em; }
 .svc-projects article p { color: inherit; margin: 8px 0 28px; }
+.svc-projects article[data-accent] {
+  grid-column: span 3;
+  color: var(--white);
+  background: linear-gradient(90deg, #3866be, #208e59 55%, #acb035) top / 100% 4px no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.svc-projects article[data-accent="dot10"] {
+  background-image: linear-gradient(90deg, #ad682c, #009946 50%, #69ac44);
+}
+.svc-projects article[data-accent] h3 { margin: 32px 0 26px; }
+.svc-projects article[data-accent] p { color: #50514e; margin: 0 0 36px; }
+.svc-projects article[data-accent] .svc-label { color: var(--gray); letter-spacing: .095em; }
+.svc-projects article[data-accent] strong { margin-top: auto; }
 .svc-projects .svc-link { margin-top: auto; }
 .svc-projects article:first-child .svc-link:focus-visible { outline-color: var(--yellow); }
 .svc-split p { max-width: 46ch; margin-top: 18px; }
@@ -308,26 +322,20 @@ html:has(.services) {
 }
 .svc-review details p { margin-top: 12px; max-width: none; }
 .svc-review summary:hover { color: var(--blue); }
-.svc-review-footer, .svc-review-controls {
+.svc-review-controls {
   display: flex;
   align-items: center;
-}
-.svc-review-footer {
   margin-top: 24px;
+  margin-right: -9px;
   border-top: 1px solid var(--line);
   padding-top: 12px;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
 }
-.svc-review-footer .svc-link { margin: 0; }
-.svc-review-controls { margin-right: -9px; }
 .svc-review-controls span {
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--gray);
-  margin-right: 8px;
+  margin-right: auto;
 }
 .svc-review-controls button {
   display: grid;
@@ -399,11 +407,6 @@ html:has(.services) {
   .services .contact-section { padding: 42px; min-height: 360px; gap: 24px; }
 }
 
-@media (min-width: 721px) and (max-width: 1120px), (max-width: 510px) {
-  .svc-review-footer { flex-direction: column-reverse; align-items: stretch; }
-  .svc-review-controls span { margin-right: auto; }
-}
-
 @media (max-width: 720px) {
   .services .svc-hero-grid { grid-template-columns: 1fr; gap: 22px; padding: 39px 6px 28px; }
   .svc-intro .eyebrow { margin-bottom: 21px; font-size: 10px; }
@@ -420,7 +423,7 @@ html:has(.services) {
   .svc-section h2 { font-size: clamp(44px, 11.6vw, 68px); }
   .svc-explorer, .svc-split, .svc-projects { grid-template-columns: 1fr; }
   .svc-projects { gap: 12px; }
-  .svc-projects article { padding: 28px; }
+  .svc-projects article, .svc-projects article[data-accent] { grid-column: auto; padding: 28px; }
   .svc-projects article h3 { font-size: 38px; margin: 32px 0 16px; }
   .svc-questions summary { grid-template-columns: 26px 1fr auto; font-size: 22px; }
   .svc-answer { padding: 0 6px 22px 26px; }
