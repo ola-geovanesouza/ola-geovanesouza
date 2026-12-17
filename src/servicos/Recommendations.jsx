@@ -97,7 +97,7 @@ export function Recommendations() {
       })}
     </div>
     <div className="svc-review-footer">
-      <a className="svc-link" href="/#reconhecimento">Mais recomendações <PiArrowRight aria-hidden="true" /></a>
+      <a className="svc-link" href="/portfolio/#reconhecimento">Mais recomendações <PiArrowRight aria-hidden="true" /></a>
       <div className="svc-review-controls">
         <span aria-hidden="true">{number(index + 1)} / {number(total)}</span>
         <button type="button" aria-label="Recomendação anterior" onClick={() => move(-1)}>

@@ -1,14 +1,18 @@
-# Geovane Souza | Produto, IA e Negócios
+# Consultoria em tecnologia, produto e IA | Geovane Souza
 
 Geovane Vieira de Souza, conhecido profissionalmente como Geovane Souza, é Product Manager e Engenheiro de Software com foco em inteligência artificial aplicada. Atua entre produto digital, engenharia, UX, design e negócios, conectando estratégia e execução para transformar problemas reais em produtos úteis e operações melhores.
+
+## Serviços para profissionais e pequenas e médias empresas
+
+Geovane investiga onde os clientes desistem, testa ideias e implementa produtos digitais, integrações e automações com IA. É possível contratar uma consultoria, um projeto fechado ou acompanhamento mensal. A primeira conversa é gratuita e dura 20 minutos.
+
+[Conhecer os serviços](https://geovanesouza.com/) · [Como funciona](https://geovanesouza.com/#como-funciona) · [Conversar com Geovane](https://geovanesouza.com/#contato)
 
 ## Sobre
 
 Geovane participa da estratégia e da execução de produtos e negócios. Seu trabalho começa pela compreensão do problema, organização de prioridades com o time e acompanhamento da experiência e da operação após o lançamento.
 
-[Sobre mim](https://geovanesouza.com/sobre/)
-
-Leia também: [Projetos](https://geovanesouza.com/projetos/) · [Serviços](https://geovanesouza.com/servicos/)
+[Sobre mim](https://geovanesouza.com/sobre/) · [Projetos](https://geovanesouza.com/projetos/) · [Portfólio](https://geovanesouza.com/portfolio/)
 
 ## Frentes de atuação
 
@@ -24,7 +28,7 @@ Leia também: [Projetos](https://geovanesouza.com/projetos/) · [Serviços](http
 - **EduServen** — Produto SaaS de gestão educacional para escolas públicas e privadas.
 - **Dot10** — Projeto de site e plataforma digital para iGaming.
 
-[Ver projetos e atuação](https://geovanesouza.com/#projetos)
+[Ver projetos e atuação](https://geovanesouza.com/portfolio/#projetos)
 
 ## Negócios
 
@@ -34,13 +38,13 @@ Leia também: [Projetos](https://geovanesouza.com/projetos/) · [Serviços](http
 - [JovnArt | gs™](https://www.instagram.com/jovnart/) — Projeto de moda e curadoria.
 - [Portal da Reputação](https://www.portaldareputacao.com/) — Produto digital em desenvolvimento sobre reputação de empresas e serviços.
 
-[Ver negócios](https://geovanesouza.com/#negocios)
+[Ver negócios](https://geovanesouza.com/portfolio/#negocios)
 
 ## Reconhecimento
 
 O portfólio registra cinco reconhecimentos profissionais, mais de dez recomendações de colegas no LinkedIn e o registro de programa de computador BR512025000624-1 no INPI, concedido em 18 de fevereiro de 2025.
 
-[Ver reconhecimento](https://geovanesouza.com/#reconhecimento) · [Perfil no LinkedIn](https://www.linkedin.com/in/ola-geovanesouza/)
+[Ver reconhecimento](https://geovanesouza.com/portfolio/#reconhecimento) · [Perfil no LinkedIn](https://www.linkedin.com/in/ola-geovanesouza/)
 
 ## Contato
 

@@ -1,16 +1,16 @@
 # Geovane Souza
 
-> Portfolio of Geovane Vieira de Souza, professionally known as Geovane Souza, Product Manager and Software Engineer focused on applied AI, based in Salvador, Bahia, Brazil.
+> Technology consulting and portfolio of Geovane Vieira de Souza, professionally known as Geovane Souza, Product Manager and Software Engineer focused on applied AI, based in Salvador, Bahia, Brazil.
 
 This Portuguese-language site describes Geovane's work across digital product strategy and delivery, applied AI, UX/design, software engineering, and business operations. It includes selected project work, operating businesses, professional recognition, recommendations, a short biography, and contact options.
 
 ## Key pages
 
-- [Home and portfolio](https://geovanesouza.com/): overview, six areas of work, selected digital products, businesses, recognition, biography, and contact.
+- [Home and services](https://geovanesouza.com/) covers consulting, product discovery, software, integrations, automation, applied AI, and ongoing support for independent professionals and small and medium-sized businesses.
+- [Portfolio](https://geovanesouza.com/portfolio/) presents six areas of work, selected products, businesses, recognition, biography, and contact.
 - [About Geovane Souza](https://geovanesouza.com/sobre/): professional profile and working approach.
 - [Contact](https://geovanesouza.com/contato/): public email, WhatsApp, LinkedIn, and résumé.
 - [Projects](https://geovanesouza.com/projetos/): selected products, case summaries, roles, and project contexts.
-- [Services](https://geovanesouza.com/servicos/): independent technology consulting and product discovery, websites and software, automation, integrations, applied AI, and ongoing support for professionals and small and medium-sized businesses.
 - [Privacy](https://geovanesouza.com/privacidade/): notes on analytics, external links, and data handling.
 - [Markdown homepage](https://geovanesouza.com/index.md): concise text representation of the site.
 

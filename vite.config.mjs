@@ -10,7 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: fileURLToPath(new URL("./index.html", import.meta.url)),
-        servicos: fileURLToPath(new URL("./servicos/index.html", import.meta.url)),
+        portfolio: fileURLToPath(new URL("./portfolio/index.html", import.meta.url)),
       },
     },
   },
@@ -21,7 +21,7 @@ export default defineConfig({
     host: "0.0.0.0",
     allowedHosts: ["terminal.local"],
     warmup: {
-      clientFiles: ["./src/main.jsx"],
+      clientFiles: ["./src/servicos/main.jsx"],
     },
   },
   plugins: [react()],

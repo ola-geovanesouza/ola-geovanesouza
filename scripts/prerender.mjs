@@ -47,8 +47,8 @@ try {
   const manifest = JSON.parse(await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"));
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
   const { ServicesPage } = await vite.ssrLoadModule("/src/servicos/ServicesPage.jsx");
-  await prerender(App, "index.html", manifest);
-  await prerender(ServicesPage, "servicos/index.html", manifest);
+  await prerender(ServicesPage, "index.html", manifest);
+  await prerender(App, "portfolio/index.html", manifest);
 } finally {
   await vite.close();
 }

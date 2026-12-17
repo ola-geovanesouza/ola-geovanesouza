@@ -73,7 +73,7 @@ const projects = [
   {
     sector: "Educação", title: "EduServen", area: "Gestão escolar",
     text: "Conduzi o projeto da primeira conversa com a escola à implantação de uma plataforma de gestão com cinco níveis de acesso.",
-    link: "/projetos/", linkText: "Ver portfólio",
+    link: "/portfolio/#selected-work-title", linkText: "Ver portfólio",
   },
   {
     sector: "Saúde", title: "Cuida e Amor", area: "Formação de cuidadores",
@@ -229,7 +229,7 @@ function About() {
       <h2 id="sobre-title">Sou <span className="text-green">Geovane.</span></h2>
       <p>Comecei no suporte de TI e passei a liderar projetos de produto e inteligência artificial. Hoje trabalho diretamente com profissionais e pequenas e médias empresas, de Salvador para todo o Brasil.</p>
       <p>Você conversa comigo desde a primeira pergunta. Eu também cuido da implantação e acompanho como a solução funciona na rotina.</p>
-      <a className="svc-link" href="/#sobre">Minha trajetória <PiArrowUpRight aria-hidden="true" /></a>
+      <a className="svc-link" href="/portfolio/#sobre">Minha trajetória <PiArrowUpRight aria-hidden="true" /></a>
     </div>
     <Recommendations />
   </section>;
@@ -258,7 +258,7 @@ function Contact() {
 
 export function ServicesPage() {
   return <div className="site-shell services" data-theme="light" id="top">
-    <SiteHeader navItems={navigation} homeHref="/" />
+    <SiteHeader navItems={navigation} isHomepage />
     <main id="main-content">
       <Intro />
       <div className="light-content">
@@ -269,6 +269,6 @@ export function ServicesPage() {
         <Contact />
       </div>
     </main>
-    <SiteFooter nativeAnchors />
+    <SiteFooter isHomepage />
   </div>;
 }

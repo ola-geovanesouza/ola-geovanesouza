@@ -29,7 +29,7 @@ function PageProgress() {
   return <div className="page-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />;
 }
 
-export function SiteHeader({ navItems, homeHref = "#top" }) {
+export function SiteHeader({ navItems, isHomepage = false }) {
   function closeMenu(event) {
     if (event.key === "Escape") {
       event.currentTarget.open = false;
@@ -40,14 +40,14 @@ export function SiteHeader({ navItems, homeHref = "#top" }) {
   function followLink(event) {
     event.currentTarget.closest("details")?.removeAttribute("open");
     const href = event.currentTarget.getAttribute("href");
-    if (href.startsWith("#") && homeHref === "#top") scrollToSection(event, href);
+    if (href.startsWith("#") && !isHomepage) scrollToSection(event, href);
   }
 
   return <>
     <PageProgress />
     <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
     <header className="site-nav">
-      <a className="brand-link" href={homeHref} aria-label="Geovane Souza — voltar ao início" onClick={followLink}><Brand /></a>
+      <a className="brand-link" href={isHomepage ? "#top" : "/"} aria-label="Geovane Souza — voltar ao início" onClick={followLink}><Brand /></a>
       <nav className="desktop-nav" aria-label="Navegação principal">
         {navItems.map(({ label, href }) => <a key={href} href={href} onClick={followLink}>{label}</a>)}
       </nav>
@@ -69,17 +69,18 @@ export function SiteHeader({ navItems, homeHref = "#top" }) {
   </>;
 }
 
-export function SiteFooter({ nativeAnchors = false }) {
+export function SiteFooter({ isHomepage = false }) {
   return <footer className="site-footer">
     <Brand footer />
     <nav className="footer-links" aria-label="Informações do site">
       <a href="/sobre/">Sobre mim</a><a href="/projetos/">Projetos</a>
-      <a href="/servicos/">Serviços</a><a href="/contato/">Contato</a>
+      {isHomepage ? <a href="/portfolio/">Portfólio</a> : <a href="/">Serviços</a>}
+      <a href="/contato/">Contato</a>
       <a href="/privacidade/">Privacidade</a>
       <a href="https://www.linkedin.com/in/ola-geovanesouza/" target="_blank" rel="me noreferrer">LinkedIn</a>
       <a href="https://github.com/ola-geovanesouza" target="_blank" rel="me noreferrer">GitHub</a>
     </nav>
     <span>Salvador, BA · 2026</span>
-    <a href="#top" onClick={nativeAnchors ? undefined : (event) => scrollToSection(event, "#top")}>Voltar ao topo <PiArrowUp aria-hidden="true" /></a>
+    <a href="#top" onClick={isHomepage ? undefined : (event) => scrollToSection(event, "#top")}>Voltar ao topo <PiArrowUp aria-hidden="true" /></a>
   </footer>;
 }

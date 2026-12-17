@@ -238,7 +238,23 @@ export function App() {
     setRecommendationsReady(true);
   }, []);
 
-
+  useEffect(() => {
+    // The portfolio remounts its prerendered DOM. Reapply deep links after layout.
+    const hash = window.location.hash;
+    if (!recommendationsReady || !hash || hash === "#top") return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled && window.location.hash === hash) {
+        // Entrance transforms shift visual bounds until the section is in view.
+        let top = 0;
+        for (let node = target; node; node = node.offsetParent) top += node.offsetTop;
+        window.scrollTo({ top: Math.max(0, top - 20), behavior: "instant" });
+      }
+    });
+    return () => { cancelled = true; };
+  }, [recommendationsReady]);
 
   return <MotionConfig reducedMotion="user"><div className="site-shell" data-theme="light">
     <SiteHeader navItems={navItems} />
