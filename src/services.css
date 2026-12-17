@@ -272,22 +272,12 @@ html:has(.services) {
 
 .svc-projects article:nth-child(2) { background: #ffce4a; color: var(--white); }
 .svc-projects article:nth-child(3) { background: #00be62; color: var(--white); }
+.svc-projects article[data-accent="atlas"] { background: #d32231; }
+.svc-projects article[data-accent="dot10"] { background: #6c36d7; }
+.svc-projects article:where(:nth-last-child(-n+2)) { grid-column: span 3; }
 .svc-projects article h3 { font-size: clamp(32px, 3.2vw, 56px); margin: 52px 0 20px; }
 .svc-projects article strong { letter-spacing: -.02em; }
 .svc-projects article p { color: inherit; margin: 8px 0 28px; }
-.svc-projects article[data-accent] {
-  grid-column: span 3;
-  color: var(--white);
-  background: linear-gradient(90deg, #3866be, #208e59 55%, #acb035) top / 100% 4px no-repeat;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.svc-projects article[data-accent="dot10"] {
-  background-image: linear-gradient(90deg, #ad682c, #009946 50%, #69ac44);
-}
-.svc-projects article[data-accent] h3 { margin: 32px 0 26px; }
-.svc-projects article[data-accent] p { color: #50514e; margin: 0 0 36px; }
-.svc-projects article[data-accent] .svc-label { color: var(--gray); letter-spacing: .095em; }
-.svc-projects article[data-accent] strong { margin-top: auto; }
 .svc-projects .svc-link { margin-top: auto; }
 .svc-projects article:first-child .svc-link:focus-visible { outline-color: var(--yellow); }
 .svc-split p { max-width: 46ch; margin-top: 18px; }
@@ -371,6 +361,9 @@ html:has(.services) {
 .services .contact-section h2 { font-size: clamp(54px, 7.5vw, 110px); }
 .services .contact-actions .button { width: 100%; }
 .services .contact-actions { flex: 0 0 auto; }
+.services .button-linkedin { background: #0a66c2; color: #fff; }
+.services .button-linkedin:hover { background: #004182; }
+.services .button-linkedin:focus-visible { outline-color: #0b0b0b; }
 .services .site-footer a:hover { color: #0b0b0b; }
 
 @keyframes svc-move { to { transform: translateX(-50%); } }
@@ -423,7 +416,7 @@ html:has(.services) {
   .svc-section h2 { font-size: clamp(44px, 11.6vw, 68px); }
   .svc-explorer, .svc-split, .svc-projects { grid-template-columns: 1fr; }
   .svc-projects { gap: 12px; }
-  .svc-projects article, .svc-projects article[data-accent] { grid-column: auto; padding: 28px; }
+  .svc-projects article { grid-column: auto; padding: 28px; }
   .svc-projects article h3 { font-size: 38px; margin: 32px 0 16px; }
   .svc-questions summary { grid-template-columns: 26px 1fr auto; font-size: 22px; }
   .svc-answer { padding: 0 6px 22px 26px; }

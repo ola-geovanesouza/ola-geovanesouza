@@ -17,6 +17,9 @@ test("the single homepage includes metadata for the person and all five project 
   const section = services.match(/<section [^>]*id="projetos"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(match => match[1]),
     ["EduServen", "Cuida e Amor", "LeadFinder", "Atlas AI", "Dot10"]);
+  for (const [, card] of section.matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)) {
+    assert.match(card, /<div class="svc-label">[^<]+<\/div>\s*<h3>[^<]+<\/h3>\s*<strong>[^<]+<\/strong>\s*<p>/);
+  }
   assert.match(section, /MCPs e APIs do ecossistema EA/);
   assert.match(section, /Experiência e plataforma digital/);
   assert.doesNotMatch(section, /href="(?:undefined|#|)"/);

@@ -86,12 +86,12 @@ const projects = [
   },
   {
     sector: "IA e operações", title: "Atlas AI", area: "Produto AI First",
-    text: "Ferramenta intranet que integra MCPs e APIs do ecossistema EA para automatizar decisões, alertar lideranças sobre riscos operacionais e agilizar processos com Claude.",
+    text: "Trabalhei em uma ferramenta interna que integra MCPs e APIs do ecossistema EA e usa o Claude para automatizar decisões e alertar as lideranças sobre riscos operacionais.",
     accent: "atlas",
   },
   {
     sector: "iGaming", title: "Dot10", area: "Experiência e plataforma digital",
-    text: "Projeto de site e plataforma digital para o mercado de iGaming.",
+    text: "Participei da pesquisa, do desenho das interfaces e dos testes do site e da plataforma digital da Dot10 para o mercado de iGaming.",
     accent: "dot10",
   },
 ];
@@ -200,9 +200,8 @@ function Work() {
         <article key={project.title} data-accent={project.accent}>
           <div className="svc-label">{project.sector}</div>
           <h3>{project.title}</h3>
-          {!project.accent && <strong>{project.area}</strong>}
+          <strong>{project.area}</strong>
           <p>{project.text}</p>
-          {project.accent && <strong className="svc-label">{project.area}</strong>}
           {project.link && (
             <a className="svc-link" href={project.link} target="_blank" rel="noreferrer">
               {project.linkText}<PiArrowUpRight aria-hidden="true" />
@@ -262,7 +261,7 @@ function Contact() {
         <a className="button button-outline-dark" href="mailto:ola@geovanesouza.com?subject=Conversa%20sobre%20meu%20neg%C3%B3cio">
           <PiEnvelopeSimple aria-hidden="true" /> ola@geovanesouza.com
         </a>
-        <a className="button button-outline-dark" href={linkedIn} target="_blank" rel="me noreferrer">
+        <a className="button button-linkedin" href={linkedIn} target="_blank" rel="me noreferrer">
           <PiLinkedinLogo aria-hidden="true" /> Ver perfil no LinkedIn
         </a>
       </div>
