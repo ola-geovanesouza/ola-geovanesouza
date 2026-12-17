@@ -23,28 +23,32 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true, include: [], entries: [] },
   // SSR runs inside the build script, so it does not need a live HMR socket.
   // Disabling it also avoids conflicts with the user's local preview server.
-  server: { middlewareMode: true, hmr: false, preTransformRequests: false },
+  server: { middlewareMode: true, ws: false, hmr: false, preTransformRequests: false },
   appType: "custom",
   logLevel: "error",
 });
 
-try {
-  const { App } = await vite.ssrLoadModule("/src/App.jsx");
-  const manifest = JSON.parse(await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"));
-  const body = renderToString(React.createElement(App)).replace(/\/src\/assets\/([^"\s<>]+)/g, (url, filename) => {
-    const built = manifest[`src/assets/${filename}`]?.file;
-    if (!built) throw new Error(`Missing built asset for prerender: ${filename}`);
+async function prerender(Component, filename, manifest) {
+  const body = renderToString(React.createElement(Component)).replace(/\/(src\/assets\/[^"\s<>]+)/g, (url, asset) => {
+    const built = manifest[asset]?.file;
+    if (!built) throw new Error(`Missing built asset for prerender: ${asset}`);
     return `/${built}`;
-  }).replace(/>\s+</g, "><").trim();
-  const indexFile = path.join(dist, "index.html");
+  });
+  const indexFile = path.join(dist, filename);
   const index = await readFile(indexFile, "utf8");
-  const emptyRoot = index.replace(
-    /<div id="root">[\s\S]*?<\/div><\/div>(?=\s*<\/body>)/,
-    '<div id="root"></div>',
-  );
-  if (!emptyRoot.includes('<div id="root"></div>')) throw new Error("Missing root mount point in built HTML");
-  await writeFile(indexFile, emptyRoot.replace('<div id="root"></div>', `<div id="root">${body}</div>`));
-  console.log(`Prerendered homepage content into dist/client/index.html (${body.length} characters)`);
+  // Leave scripts after the mount point intact, including the homepage WebMCP script.
+  const mount = /<div id="root">[\s\S]*?<\/div>(?=\s*<(?:script\b|\/body>))/;
+  if (!mount.test(index)) throw new Error(`Missing root mount point in ${filename}`);
+  await writeFile(indexFile, index.replace(mount, () => `<div id="root">${body}</div>`));
+  console.log(`Prerendered dist/client/${filename} (${body.length} characters)`);
+}
+
+try {
+  const manifest = JSON.parse(await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"));
+  const { App } = await vite.ssrLoadModule("/src/App.jsx");
+  const { ServicesPage } = await vite.ssrLoadModule("/src/servicos/ServicesPage.jsx");
+  await prerender(App, "index.html", manifest);
+  await prerender(ServicesPage, "servicos/index.html", manifest);
 } finally {
   await vite.close();
 }

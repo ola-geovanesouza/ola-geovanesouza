@@ -10,7 +10,7 @@ This Portuguese-language site describes Geovane's work across digital product st
 - [About Geovane Souza](https://geovanesouza.com/sobre/): professional profile and working approach.
 - [Contact](https://geovanesouza.com/contato/): public email, WhatsApp, LinkedIn, and résumé.
 - [Projects](https://geovanesouza.com/projetos/): selected products, case summaries, roles, and project contexts.
-- [Services](https://geovanesouza.com/servicos/): product management, applied AI, UX/design, software engineering, Product Ops, GTM, and PMM.
+- [Services](https://geovanesouza.com/servicos/): independent technology consulting and product discovery, websites and software, automation, integrations, applied AI, and ongoing support for professionals and small and medium-sized businesses.
 - [Privacy](https://geovanesouza.com/privacidade/): notes on analytics, external links, and data handling.
 - [Markdown homepage](https://geovanesouza.com/index.md): concise text representation of the site.
 

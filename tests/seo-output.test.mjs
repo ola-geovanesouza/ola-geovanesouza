@@ -33,6 +33,62 @@ test("structured data describes the visible person and canonical page", () => {
   assert.equal(page.mainEntity["@id"], person["@id"]);
 });
 
+test("services has its own prerendered page, contact path and service catalogue", async () => {
+  const services = await readFile(path.join(client, "servicos/index.html"), "utf8");
+  const canonical = "https://geovanesouza.com/servicos/";
+  assert.ok(services.includes(`<link rel="canonical" href="${canonical}"`));
+  assert.ok(services.includes(`<meta property="og:url" content="${canonical}"`));
+  assert.match(services, /<div id="root">[\s\S]*<h1\b/);
+  assert.equal(services.match(/<h1\b/g)?.length, 1);
+  for (const id of ["desafios", "projetos", "como-funciona", "contato"]) {
+    assert.ok(services.includes(`id="${id}"`), `Missing services section: ${id}`);
+  }
+  assert.match(services, /href="(?:https:\/\/wa\.me\/5571988895138|mailto:ola@geovanesouza\.com)/);
+  const questions = [...services.matchAll(/<details name="desafios"[^>]*>([\s\S]*?)<\/details>/g)];
+  assert.equal(questions.length, 5);
+  const topics = questions.map(([, question]) => {
+    const link = question.match(/href="(https:\/\/wa\.me\/5571988895138\?text=[^"]+)"/)?.[1];
+    assert.ok(link, "Every challenge should open a contextual WhatsApp conversation");
+    return new URL(link).searchParams.get("text");
+  });
+  assert.equal(new Set(topics).size, topics.length);
+  for (const [, id] of services.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(services.includes(`id="${id}"`), `Broken anchor on services page: #${id}`);
+  }
+  assert.doesNotMatch(services, /(?:src|href)="\/src\//);
+  assert.match(services, /<script type="module"[^>]*src="\/assets\//);
+  for (const match of services.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
+    await access(path.join(client, match[1]));
+  }
+
+  const script = services.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script, "Missing services JSON-LD");
+  const page = JSON.parse(script);
+  assert.equal(page.url, canonical);
+  assert.equal(page.mainEntity["@type"], "OfferCatalog");
+  assert.equal(page.mainEntity.itemListElement.length, 4);
+  for (const { itemOffered } of page.mainEntity.itemListElement) {
+    assert.equal(itemOffered["@type"], "Service");
+    assert.equal(itemOffered.provider["@id"], "https://geovanesouza.com/#person");
+  }
+});
+
+test("the services carousel includes each original recommendation and its complete text", async () => {
+  const services = await readFile(path.join(client, "servicos/index.html"), "utf8");
+  const originals = [...html.matchAll(/<article class="recommendation-card"[^>]*>(.*?)<\/article>/gs)];
+  const slides = [...services.matchAll(/<figure [^>]*class="svc-review"[^>]*>(.*?)<\/figure>/gs)];
+  assert.ok(originals.length >= 13);
+  assert.equal(slides.length, originals.length);
+  assert.equal(slides.filter(([slide]) => slide.includes('aria-hidden="false"')).length, 1);
+  for (const [i, [, original]] of originals.entries()) {
+    const slide = slides[i][1];
+    for (const [, value] of original.matchAll(/<(?:p|strong|span)>([^<]+)<\//g)) {
+      assert.ok(slide.includes(value), `Missing recommendation content at position ${i + 1}`);
+    }
+    assert.ok(slide.includes(original.match(/<img [^>]*src="([^"]+)"/)[1]));
+  }
+});
+
 test("robots, sitemap, share image and referenced assets ship with the built site", async () => {
   const robots = await readFile(path.join(client, "robots.txt"), "utf8");
   const sitemap = await readFile(path.join(client, "sitemap.xml"), "utf8");
